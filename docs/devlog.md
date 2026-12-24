@@ -87,3 +87,36 @@ PlayerController action map beállítása a futáshoz, LSHIFT keyboard bind
 
 Statikus segédosztály létrehozása amely egy helyen tárolja az animációs paramétereket így egy helyen kell csak a stringet ellenőrizni, elírás elkerülése és átláthatóbb
 
+## 2026. december 17 . – Tileset és Tilemap
+
+Palett létrehozása (sprite mode multiple, slice grid by cellsize  16x16)
+
+Tilemap létrehozás és tilemap collider 2d és composite collider 2d hozzárendelés (composite collider merge hogy egységesítse a tileokat, egyébként külön lenne minden tile)
+
+Tilemap rigidbody2D body type static mivel nem akarjuk hogy reagáljon a physicsre
+
+Player CapsuleCollider 2D a playerhez igazítva kicsit kisebbre mint a modell hogy a hitbox engedékenyebb legyen
+
+NoCollison tilemap amihez nem rendelek hozzá collidereket így a háttérben marad order in layert egyel kevesebbre kell venni mint a player
+
+Background és default közé egy Ground layer létrehozása majd a tilemapokhoz hozzárendelés és order layer -1 hogy a player collison ne menjen a tile mögé.
+
+Backgroundok egységesen 4x scale-re állítva hogy lefedje a játékteret.
+
+## 2026. dec 24. Ugrás funckció és levegőben mozgás
+
+Update minden képkockán lefut és képkockasebességtől függ. Input olvasásra, animcáiók és vizuális logikára használják.
+
+Fixed update rögzített időközönként fut nem függ az fps-től. Fizikai műveletekre (rigidbody, sebesség, erők)
+
+Ez problémás lehet, mert az Update() futási gyakorisága a számítógép teljesítményétől és az FPS-től függ.
+
+"Például:
+- 30 FPS esetén más gyakorisággal alkalmazod az erőt.
+- 144 FPS esetén sokkal gyakrabban alkalmazod.
+Ezzel szemben:
+A Unity alapértelmezett fizikai időlépése általában 0,02 másodperc, vagyis másodpercenként 50 alkalommal fut le a FixedUpdate().
+
+Így a fizikai számítások következetes időközönként történnek."
+
+
